@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://salomepx.github.io/sitemap.xml
