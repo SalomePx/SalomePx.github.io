@@ -1,0 +1,9 @@
+# Talks, posters and events. Newest first.
+# Fields: date (YYYY-MM-DD), type (Talk, Poster, Seminar, Workshop...), title, event, location,
+# optional: event_url, slides (path in assets/pdf/ or full URL), poster, abstract, video, coauthors
+- date: 2026-11-18
+  type: Talk
+  title: Neural networks for the segmentation of astrocytic endfeet in 2D electron microscopy images
+  event: 2026 French Glial Cell Club meeting
+  event_url: https://www.linkedin.com/company/frenchglialcellclub/
+  location: Sète, France

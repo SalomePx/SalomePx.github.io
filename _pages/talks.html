@@ -1,0 +1,60 @@
+---
+layout: page
+permalink: /talks/
+title: Talks
+description: Talks, posters and scientific events.
+nav: true
+nav_order: 2
+---
+
+<style>
+  .talk-list { list-style: none; padding: 0; margin: 0; }
+  .talk-item { display: flex; gap: 1.25rem; padding: 1.1rem 0; border-bottom: 1px solid var(--global-divider-color); }
+  .talk-item:last-child { border-bottom: none; }
+  .talk-date { flex: 0 0 6.5rem; color: var(--global-text-color-light); font-size: 0.9rem; }
+  .talk-type { display: inline-block; margin-top: 0.35rem; padding: 0.05rem 0.5rem; border-radius: 0.25rem; font-size: 0.75rem; color: #fff; background: var(--global-theme-color); }
+  .talk-title { font-weight: 500; margin-bottom: 0.2rem; }
+  .talk-meta { color: var(--global-text-color-light); font-size: 0.9rem; }
+  .talk-links { margin-top: 0.45rem; }
+  .talk-links a { display: inline-block; margin-right: 0.4rem; padding: 0.1rem 0.55rem; font-size: 0.8rem; border: 1px solid var(--global-theme-color); border-radius: 0.25rem; color: var(--global-theme-color); }
+  .talk-links a:hover { background: var(--global-theme-color); color: #fff; text-decoration: none; }
+  @media (max-width: 576px) { .talk-item { flex-direction: column; gap: 0.3rem; } .talk-date { flex: none; } }
+</style>
+
+{% assign talks = site.data.talks | sort: "date" | reverse %}
+{% assign current_year = "" %}
+
+{% for talk in talks %}
+{% assign year = talk.date | date: "%Y" %}
+{% if year != current_year %}
+{% unless forloop.first %}</ul>{% endunless %}
+
+<h2 class="year">{{ year }}</h2>
+<ul class="talk-list">
+{% assign current_year = year %}
+{% endif %}
+  <li class="talk-item">
+    <div class="talk-date">
+      {{ talk.date | date: "%b %-d, %Y" }}<br>
+      {% if talk.type %}<span class="talk-type">{{ talk.type }}</span>{% endif %}
+    </div>
+    <div>
+      <div class="talk-title">{{ talk.title }}</div>
+      <div class="talk-meta">
+        {% if talk.event_url %}<a href="{{ talk.event_url }}">{{ talk.event }}</a>{% else %}<em>{{ talk.event }}</em>{% endif %}{% if talk.location %} · {{ talk.location }}{% endif %}
+      </div>
+      {% if talk.coauthors %}<div class="talk-meta">with {{ talk.coauthors }}</div>{% endif %}
+      <div class="talk-links">
+        {% assign link_kinds = "slides,poster,abstract,video" | split: "," %}
+        {% for kind in link_kinds %}
+          {% assign link = talk[kind] %}
+          {% if link %}
+            {% if link contains "://" %}{% assign href = link %}{% else %}{% capture href %}{{ '/assets/pdf/' | append: link | relative_url }}{% endcapture %}{% endif %}
+            <a href="{{ href }}" target="_blank" rel="noopener">{{ kind | capitalize }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </li>
+{% if forloop.last %}</ul>{% endif %}
+{% endfor %}

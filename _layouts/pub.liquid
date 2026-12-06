@@ -1,0 +1,77 @@
+---
+---
+{%- comment -%}
+  Local publication template (salomepx.github.io).
+  Large preview image on the left; title, authors, venue, links and a short summary on the right.
+  Custom BibTeX fields: preview (image in assets/img/publication_preview/), tldr (short summary),
+  equal_contribution (note shown under the authors). Mark equal-contribution authors with "*" after the last name.
+{%- endcomment -%}
+<div class="pub-card{% unless entry.preview %} pub-card--noimg{% endunless %}" id="{{ entry.key }}">
+  {% if entry.preview %}
+    <div class="pub-img">
+      {% if entry.preview contains '://' %}
+        {% assign preview_src = entry.preview %}
+      {% else %}
+        {% assign preview_src = entry.preview | prepend: '/assets/img/publication_preview/' | relative_url %}
+      {% endif %}
+      {% if entry.html %}<a href="{{ entry.html }}">{% endif %}
+      <img src="{{ preview_src }}" alt="{{ entry.title | strip_html | escape }}" loading="lazy">
+      {% if entry.html %}</a>{% endif %}
+    </div>
+  {% endif %}
+
+  <div class="pub-body">
+    <div class="pub-title">{{ entry.title }}</div>
+
+    <div class="pub-authors">
+      {%- for author in entry.author_array -%}
+        {%- assign author_last_name = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+        {%- assign author_last_html = author.last | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
+        {%- assign author_is_self = false -%}
+        {%- if site.scholar.last_name contains author_last_name and site.scholar.first_name contains author.first -%}
+          {%- assign author_is_self = true -%}
+        {%- endif -%}
+        {%- unless forloop.first -%}{%- if forloop.last %} and {% else %}, {% endif -%}{%- endunless -%}
+        {%- if author_is_self -%}
+          <strong>{{ author.first }} {{ author_last_html }}</strong>
+        {%- else -%}
+          {{ author.first }} {{ author_last_html }}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="pub-venue">
+      <em>{% if entry.journal %}{{ entry.journal }}{% elsif entry.booktitle %}{{ entry.booktitle }}{% elsif entry.howpublished %}{{ entry.howpublished }}{% endif %}</em>{% if entry.year %}, {{ entry.year }}{% endif %}
+    </div>
+
+    {% if entry.equal_contribution %}
+      <div class="pub-note">{{ entry.equal_contribution }}</div>
+    {% endif %}
+
+    <div class="pub-links">
+      {%- capture links -%}
+        {%- if entry.html -%}<a href="{{ entry.html }}">paper</a>|{%- endif -%}
+        {%- if entry.pdf -%}
+          {%- if entry.pdf contains '://' -%}<a href="{{ entry.pdf }}">pdf</a>|
+          {%- else -%}<a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}">pdf</a>|{%- endif -%}
+        {%- endif -%}
+        {%- if entry.code -%}<a href="{{ entry.code }}">code</a>|{%- endif -%}
+        {%- if entry.bibtex_show -%}<a href="#" class="pub-bibtex-toggle" onclick="this.closest('.pub-card').classList.toggle('show-bibtex'); return false;">bibtex</a>|{%- endif -%}
+      {%- endcapture -%}
+      {%- assign link_list = links | split: '|' -%}
+      {%- for l in link_list -%}{{ l }}{%- unless forloop.last %} / {% endunless -%}{%- endfor -%}
+    </div>
+
+    {% if entry.tldr %}
+      <p class="pub-summary">{{ entry.tldr }}</p>
+    {% endif %}
+
+    {% if entry.bibtex_show %}
+      <div class="pub-bibtex">
+        {% highlight bibtex %}
+{{ entry.bibtex | hideCustomBibtex }}
+        {% endhighlight %}
+      </div>
+    {% endif %}
+  </div>
+</div>

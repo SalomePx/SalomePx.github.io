@@ -1,0 +1,156 @@
+%% Academic CV — Swiss style (web version for salomepx.github.io: no phone, Inria email, no review under submission)
+%% Compile with: pdflatex CV-academique.tex
+\documentclass[a4paper,10pt]{article}
+
+%% ─── Packages ────────────────────────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage[margin=1.8cm, top=1.5cm, bottom=1.5cm]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{multicol}
+
+%% ─── Colors & hyperlinks ────────────────────────────────────────────────────
+\definecolor{linkblue}{HTML}{1a0dab}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkblue,
+  urlcolor=linkblue,
+  pdfauthor={Salomé Papereux},
+  pdftitle={Academic CV — Salomé Papereux}
+}
+
+%% ─── Mise en forme des sections ──────────────────────────────────────────────
+\titleformat{\section}
+  {\large\bfseries}
+  {}
+  {0em}
+  {}
+  [\vspace{-0.6em}\rule{\textwidth}{0.4pt}]
+
+\titlespacing*{\section}{0pt}{0.35em}{0.15em}
+
+%% ─── Commandes utilitaires ───────────────────────────────────────────────────
+% \cventry{dates}{title}{institution}{location}{description}
+\newcommand{\cventry}[5]{%
+  \noindent\textbf{#2}, \textit{#3}, #4\hfill\textit{#1}\\[-7pt]
+  #5\par\vspace{0.25em}%
+}
+
+% \eduentry{dates}{title}{institution}{location}{description}
+\newcommand{\eduentry}[5]{%
+  \noindent\textbf{#2}\hfill\textit{#1}\\
+  \textit{#3}, #4\\[-2pt]
+  #5\par\vspace{0.25em}%
+}
+
+% \pubentry{authors}{title}{journal}{year}{note}
+\newcommand{\pubentry}[5]{%
+  \noindent #1, \textit{``#2''}, #3, #4. #5\par\vspace{0.15em}%
+}
+
+\setlength{\parindent}{0pt}
+
+%% ═════════════════════════════════════════════════════════════════════════════
+\begin{document}
+
+%% ─── Header ──────────────────────────────────────────────────────────────────
+\begin{center}
+  {\LARGE\bfseries Salomé PAPEREUX}\\[4pt]
+  Lyon, France \enspace$\cdot$\enspace
+  \href{mailto:salome.papereux@inria.fr}{salome.papereux@inria.fr} \enspace$\cdot$\enspace
+  \href{https://www.linkedin.com/in/salome-papereux-psl/}{LinkedIn} \enspace$\cdot$\enspace
+  \href{https://medium.com/@salome.readings}{Medium}
+\end{center}
+
+%% ─── Profile ─────────────────────────────────────────────────────────────────
+\section*{Summary}
+
+\textbf{PhD student} working on the segmentation of 3D astrocytes images using \textbf{Computer Vision} models. Passionate about applying Deep Learning to life science with high-impact challenges.
+
+%% ─── Education ───────────────────────────────────────────────────────────────
+\section*{Education}
+
+\eduentry{Oct.\,2026 -- 2029}
+  {PhD in Computer Vision for 3D Astrocytes Image Segmentation}
+  {Inria Lyon (AIstroSight, SAIRPICO teams), in collaboration with the Murai \& Siddiqi labs, McGill University, Montreal}
+  {Lyon}
+  {Thesis: \textit{Convolutional Neural Networks for the Segmentation of Astrocytes in Volume Electron Microscopy Datasets.}}
+
+\eduentry{Sep.\,2020 -- Sep.\,2022}
+  {MSc Artificial Intelligence \& Mathematics (IASD)}
+  {ENS, Mines, Université Paris-Dauphine}
+  {Paris}
+  {Research-oriented Master in AI and Data Science. With Honors.}
+
+\eduentry{Sep.\,2017 -- Sep.\,2020}
+  {BSc Mathematics \& Computer Science}
+  {Université Paris-Dauphine}
+  {Paris}
+  {MIDO: Mathematics and Computer Science for Decision-Making and Organizations. With Honors.}
+
+%% ─── Work Experience ─────────────────────────────────────────────────────────
+\section*{Work Experience}
+
+\cventry{Apr.\,2025 -- Apr.\,2026}
+  {Applied Research Scientist}
+  {Izonics}
+  {Noisy-le-Grand}
+  {\begin{itemize}[nosep, leftmargin=1.2em]
+    \item Designed and benchmarked 1D-CNN models for polymer classification from Raman and FTIR spectra, building the full pipeline from dataset curation (15+ polymer classes from open-source and internal sources) to preprocessing, augmentation and evaluation against state-of-the-art tools.
+  \end{itemize}}
+
+\cventry{Sep.\,2023 -- Oct.\,2024}
+  {Data Scientist}
+  {Enedis}
+  {La Défense}
+  {\begin{itemize}[nosep, leftmargin=1.2em]
+    \item Led data analysis efforts to address the emerging needs of journalists, media and politicians in the realm of energy transition.
+    \item Contributed to high-visibility projects, including the analysis of stadium consumption patterns for the Paris Olympic Games.
+  \end{itemize}}
+
+\cventry{May\,2022 -- Dec.\,2022}
+  {Research Intern in Computer Vision}
+  {Inria}
+  {Rennes}
+  {\begin{itemize}[nosep, leftmargin=1.2em]
+    \item Developed computer vision solutions for microscopy image restoration, in collaboration with biologists from Institut Pierre et Marie Curie.
+    \item Advanced the state of the art in mitochondria restoration through loss function design and a dedicated deep learning pipeline, leading to a publication in \textit{Communications Biology}.
+    \item Delivered the solution to biologists for studying intracellular interactions, applicable across multiple modalities.
+  \end{itemize}}
+
+%% ─── Publications ────────────────────────────────────────────────────────────
+\section*{Publications}
+
+
+
+\pubentry{\textbf{S.\,Papereux}, L.\,Leconte, C.\,A.\,Valades-Cruz, T.\,Liu, J.\,Dumont, Z.\,Chen, J.\,Salamero, C.\,Kervrann, A.\,Badoual}
+  {DeepCristae, a CNN for the Restoration of Mitochondria Cristae in Live Microscopy Images}
+  {Communications Biology, \textbf{8}, 320}
+  {2025}
+  {Co-first author. \href{https://doi.org/10.1038/s42003-025-07684-x}{doi:10.1038/s42003-025-07684-x}}
+\vspace{0.05em}
+{\small Restoration of mitochondria cristae in live microscopy images to better understand intracellular interactions. We designed a dedicated loss function and training pipeline tailored to the sparse, structure-specific nature of cristae data, generalizable across multiple imaging modalities.}
+
+%% ─── Special Skills & Languages ──────────────────────────────────────────────
+\section*{Special Skills \& Languages}
+
+\textbf{Programming:} Python, C++, R, Java, Flutter, HTML, SQL \quad\textbar\quad
+\textbf{Frameworks:} PyTorch, PyTorch Lightning, TensorFlow, NumPy, Pandas, Scikit-Learn, Power~BI, SQLAlchemy, Git/GitHub, Airflow
+
+\smallskip
+
+\textbf{Languages:} French (native), English (professional advanced), Spanish (conversational), Arabic (beginner)
+
+%% ─── Interests ───────────────────────────────────────────────────────────────
+\section*{Interests}
+
+Cuban salsa dancing, pastry-making, running, windsurfing, swimming, tennis, hiking.
+Blog: \href{https://medium.com/@salome.readings}{Medium -- Computer Vision articles}.
+
+\end{document}
